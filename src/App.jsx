@@ -17,26 +17,24 @@ function App() {
   } = useRockPaperScissors();
 
   return (
-    <>
-      <div>
-        <h1>Sten, Sax, Påse</h1>
-        {/* Skickar poängen som props till ScoreBoard, som ansvarar för att visa dem. */}
-        <ScoreBoard spelarePoang={spelarePoang} datorPoang={datorPoang} />
+    <main>
+      <h1>Sten, Sax, Påse</h1>
+      {/* Skickar poängen som props till ScoreBoard, som ansvarar för att visa dem. */}
+      <ScoreBoard spelarePoang={spelarePoang} datorPoang={datorPoang} />
 
-        {/* Skickar alternativen och klickhanteraren till ChoiceButtons, som visar knapparna. */}
-        <ChoiceButtons valAlternativ={valAlternativ} onValj={spela} />
+      {/* Skickar alternativen och klickhanteraren till ChoiceButtons, som visar knapparna. */}
+      <ChoiceButtons valAlternativ={valAlternativ} onValj={spela} />
 
-        {/* Skickar spelarens val, datorns val och rundans resultat till GameResult. */}
-        <GameResult
-          spelareVal={spelareVal}
-          datorVal={datorVal}
-          resultat={resultat}
-        />
+      {/* Skickar spelarens val, datorns val och rundans resultat till GameResult. */}
+      <GameResult
+        spelareVal={spelareVal}
+        datorVal={datorVal}
+        resultat={resultat}
+      />
 
-        {/* Skickar nollställningsfunktionen till ResetButton via prop:en onNollstall. */}
-        <ResetButton onNollstall={nollstallSpel} />
-      </div>
-    </>
+      {/* Skickar nollställningsfunktionen till ResetButton via prop:en onNollstall. */}
+      <ResetButton onNollstall={nollstallSpel} />
+    </main>
   );
 }
 
