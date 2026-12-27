@@ -10,3 +10,15 @@ export function avgorRunda(spelareVal, datorVal) {
 
   return spelarenVinner ? "spelare" : "dator";
 }
+
+export function avgorMatch(spelarePoang, datorPoang, malPoang) {
+  if (spelarePoang >= malPoang) {
+    return "spelare";
+  }
+
+  if (datorPoang >= malPoang) {
+    return "dator";
+  }
+
+  return "";
+}

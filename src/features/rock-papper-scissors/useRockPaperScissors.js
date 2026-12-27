@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { avgorRunda } from "./gameRules";
+import { avgorRunda, avgorMatch } from "./gameRules";
 
 const valAlternativ = ["Sten", "Sax", "Påse"];
 const malPoang = 5;
@@ -11,12 +11,7 @@ export function useRockPaperScissors() {
   const [spelarePoang, setSpelarePoang] = useState(0);
   const [datorPoang, setDatorPoang] = useState(0);
 
-  const matchVinnare =
-    spelarePoang >= malPoang
-      ? "spelare"
-      : datorPoang >= malPoang
-        ? "dator"
-        : "";
+  const matchVinnare = avgorMatch(spelarePoang, datorPoang, malPoang);
 
   const spela = (mittVal) => {
     if (matchVinnare) {
