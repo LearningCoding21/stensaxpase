@@ -3,7 +3,7 @@ function GameResult({ spelareVal, datorVal, resultat }) {
     <div>
       <p>Du valde: {spelareVal}</p>
       <p>Datorn valde: {datorVal}</p>
-      <h2>{resultat}</h2>
+      <h2 aria-live="polite">{resultat}</h2>
     </div>
   );
 }
