@@ -1,52 +1,40 @@
-import React, { useState } from "react";
+import ScoreBoard from "./features/rock-papper-scissors/components/ScoreBoard";
+import ChoiceButtons from "./features/rock-papper-scissors/components/ChoiceButtons";
+import GameResult from "./features/rock-papper-scissors/components/GameResult";
+import ResetButton from "./features/rock-papper-scissors/components/ResetButton";
+import { useRockPaperScissors } from "./features/rock-papper-scissors/useRockPaperScissors";
 
 function App() {
-  const [spelareVal, setSpelareVal] = useState("");
-  const [datorVal, setDatorVal] = useState("");
-  // 1. Ny useState-hook för att spara texten om vem som vann
-  const [resultat, setResultat] = useState("");
-
-  const valAlternativ = ["Sten", "Sax", "Påse"];
-
-  const hanteraKlick = (mittVal) => {
-    setSpelareVal(mittVal);
-
-    const slumpSiffra = Math.floor(Math.random() * 3);
-    // 2. Vi sparar datorns val i en vanlig variabel först så vi kan jämföra den direkt
-    const slumpatDatorVal = valAlternativ[slumpSiffra];
-    setDatorVal(slumpatDatorVal);
-
-    console.log("State-variabeln datorVal:", datorVal);
-    console.log("Vanliga variabeln slumpatDatorVal:", slumpatDatorVal);
-
-    // 3. Domaren: Jämför ditt val med datorns val
-    if (mittVal === slumpatDatorVal) {
-      setResultat("Oavgjort!");
-    } else if (
-      (mittVal === "Sten" && slumpatDatorVal === "Sax") ||
-      (mittVal === "Sax" && slumpatDatorVal === "Påse") ||
-      (mittVal === "Påse" && slumpatDatorVal === "Sten")
-    ) {
-      setResultat("Du vann!");
-    } else {
-      setResultat("Datorn vann!");
-    }
-  };
+  const {
+    valAlternativ,
+    spelareVal,
+    datorVal,
+    resultat,
+    spelarePoang,
+    datorPoang,
+    spela,
+    nollstallSpel,
+  } = useRockPaperScissors();
 
   return (
     <>
       <div>
         <h1>Sten, Sax, Påse</h1>
-        <p>Välj ett</p>
+        {/* Skickar poängen som props till ScoreBoard, som ansvarar för att visa dem. */}
+        <ScoreBoard spelarePoang={spelarePoang} datorPoang={datorPoang} />
 
-        <button onClick={() => hanteraKlick("Sten")}>Sten</button>
-        <button onClick={() => hanteraKlick("Sax")}>Sax</button>
-        <button onClick={() => hanteraKlick("Påse")}>Påse</button>
+        {/* Skickar alternativen och klickhanteraren till ChoiceButtons, som visar knapparna. */}
+        <ChoiceButtons valAlternativ={valAlternativ} onValj={spela} />
 
-        <p>Du valde: {spelareVal}</p>
-        <p>Datorn valde: {datorVal}</p>
-        {/* 4. Visar vinnaren som en rubrik */}
-        <h2>{resultat}</h2>
+        {/* Skickar spelarens val, datorns val och rundans resultat till GameResult. */}
+        <GameResult
+          spelareVal={spelareVal}
+          datorVal={datorVal}
+          resultat={resultat}
+        />
+
+        {/* Skickar nollställningsfunktionen till ResetButton via prop:en onNollstall. */}
+        <ResetButton onNollstall={nollstallSpel} />
       </div>
     </>
   );
