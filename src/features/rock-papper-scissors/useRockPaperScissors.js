@@ -46,6 +46,7 @@ export function useRockPaperScissors() {
 
   return {
     matchVinnare,
+    malPoang,
     valAlternativ,
     spelareVal,
     datorVal,

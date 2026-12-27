@@ -1,7 +1,7 @@
-function ScoreBoard({ spelarePoang, datorPoang }) {
+function ScoreBoard({ spelarePoang, datorPoang, malPoang }) {
   return (
     <p>
-      Poäng - Du: {spelarePoang} | Datorn: {datorPoang}
+      Poäng - Du: {spelarePoang} | Datorn: {datorPoang} | Mål: {malPoang}
     </p>
   );
 }

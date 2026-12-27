@@ -7,6 +7,7 @@ import { useRockPaperScissors } from "./features/rock-papper-scissors/useRockPap
 function App() {
   const {
     matchVinnare,
+    malPoang,
     valAlternativ,
     spelareVal,
     datorVal,
@@ -21,7 +22,11 @@ function App() {
     <main>
       <h1>Sten, Sax, Påse</h1>
       {/* Skickar poängen som props till ScoreBoard, som ansvarar för att visa dem. */}
-      <ScoreBoard spelarePoang={spelarePoang} datorPoang={datorPoang} />
+      <ScoreBoard
+        spelarePoang={spelarePoang}
+        datorPoang={datorPoang}
+        malPoang={malPoang}
+      />
 
       {/* Skickar alternativen och klickhanteraren till ChoiceButtons, som visar knapparna. */}
       <ChoiceButtons
