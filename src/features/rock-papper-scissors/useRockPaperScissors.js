@@ -2,6 +2,7 @@ import { useState } from "react";
 import { avgorRunda } from "./gameRules";
 
 const valAlternativ = ["Sten", "Sax", "Påse"];
+const malPoang = 5;
 
 export function useRockPaperScissors() {
   const [spelareVal, setSpelareVal] = useState("");
@@ -10,7 +11,17 @@ export function useRockPaperScissors() {
   const [spelarePoang, setSpelarePoang] = useState(0);
   const [datorPoang, setDatorPoang] = useState(0);
 
+  const matchVinnare =
+    spelarePoang >= malPoang
+      ? "spelare"
+      : datorPoang >= malPoang
+        ? "dator"
+        : "";
+
   const spela = (mittVal) => {
+    if (matchVinnare) {
+      return;
+    }
     const slumpIndex = Math.floor(Math.random() * valAlternativ.length);
     const slumpatDatorVal = valAlternativ[slumpIndex];
 
@@ -39,6 +50,7 @@ export function useRockPaperScissors() {
   };
 
   return {
+    matchVinnare,
     valAlternativ,
     spelareVal,
     datorVal,

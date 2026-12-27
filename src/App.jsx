@@ -6,6 +6,7 @@ import { useRockPaperScissors } from "./features/rock-papper-scissors/useRockPap
 
 function App() {
   const {
+    matchVinnare,
     valAlternativ,
     spelareVal,
     datorVal,
@@ -23,13 +24,18 @@ function App() {
       <ScoreBoard spelarePoang={spelarePoang} datorPoang={datorPoang} />
 
       {/* Skickar alternativen och klickhanteraren till ChoiceButtons, som visar knapparna. */}
-      <ChoiceButtons valAlternativ={valAlternativ} onValj={spela} />
+      <ChoiceButtons
+        valAlternativ={valAlternativ}
+        onValj={spela}
+        disabled={Boolean(matchVinnare)}
+      />
 
       {/* Skickar spelarens val, datorns val och rundans resultat till GameResult. */}
       <GameResult
         spelareVal={spelareVal}
         datorVal={datorVal}
         resultat={resultat}
+        matchVinnare={matchVinnare}
       />
 
       {/* Skickar nollställningsfunktionen till ResetButton via prop:en onNollstall. */}
