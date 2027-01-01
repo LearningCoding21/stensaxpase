@@ -3,6 +3,7 @@ import ChoiceButtons from "./features/rock-papper-scissors/components/ChoiceButt
 import GameResult from "./features/rock-papper-scissors/components/GameResult";
 import ResetButton from "./features/rock-papper-scissors/components/ResetButton";
 import { useRockPaperScissors } from "./features/rock-papper-scissors/useRockPaperScissors";
+import "./App.css";
 
 function App() {
   const {
@@ -19,8 +20,8 @@ function App() {
   } = useRockPaperScissors();
 
   return (
-    <main>
-      <h1>Sten, Sax, Påse</h1>
+    <main className="game">
+      <h1 className="game__title">Sten, Sax, Påse</h1>
       {/* Skickar poängen som props till ScoreBoard, som ansvarar för att visa dem. */}
       <ScoreBoard
         spelarePoang={spelarePoang}
@@ -44,7 +45,7 @@ function App() {
       />
 
       {/* Skickar nollställningsfunktionen till ResetButton via prop:en onNollstall. */}
-      <ResetButton onNollstall={nollstallSpel} />
+      <ResetButton onNollstall={nollstallSpel} disabled={!matchVinnare} />
     </main>
   );
 }

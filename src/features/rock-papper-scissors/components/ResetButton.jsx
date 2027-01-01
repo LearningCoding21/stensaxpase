@@ -1,6 +1,11 @@
-function ResetButton({ onNollstall }) {
+function ResetButton({ onNollstall, disabled }) {
   return (
-    <button type="button" onClick={onNollstall}>
+    <button
+      className="reset-button"
+      type="button"
+      onClick={onNollstall}
+      disabled={disabled}
+    >
       Börja om / Nollställ
     </button>
   );
